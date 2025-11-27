@@ -1,0 +1,288 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    font-family: Tahoma, Arial;
+}
+.container {
+    margin: 24px auto;
+    width: 1000px;
+}
+.row {
+    display: flex;
+}
+hr {
+    border: 1px solid #eee;
+}
+.game-info {
+    display: flex;
+    .game-name {
+        flex: 1;
+    }
+    .category {
+        flex: 1;
+        text-align: right;
+    }
+}
+.game-info .category span {
+    text-transform: capitalize;
+    color: #e91e63;
+    font-weight: bold;
+}
+.hangman-draw {
+    flex: 1;
+    background-color: #f8f8f8;
+    padding: 24px;
+    height: 324px;
+}
+.hangman-draw .the-draw {
+    width: 60px;
+    height: 280px;
+    border-bottom: 4px solid #222;
+    position: relative;
+    margin: auto;
+    left: -60px;
+    display: none;
+}
+.hangman-draw .the-stand {
+    position: absolute;
+    width: 4px;
+    height: 100%;
+    left: 50%;
+    background-color: #222;
+    margin: -2px;
+    display: none;
+}
+.hangman-draw .the-hang {
+    display: none;
+}
+.hangman-draw .the-hang::before {
+    content: "";
+    position: absolute;
+    height: 4px;
+    width: 100px;
+    top: 12px;
+    left: 30px;
+    background-color: #222;
+}
+.hangman-draw .the-hang::after {
+    content: "";
+    position: absolute;
+    width: 4px;
+    height: 30px;
+    top: 12px;
+    left: 130px;
+    background-color: #222;
+}
+.hangman-draw .the-rope {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 4px dashed #222;
+    position: absolute;
+    left: 95px;
+    top: 42px;
+    display: none;
+}
+.hangman-draw .the-man .head {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    position: absolute;
+    border: 2px solid #222;
+    left: 105px;
+    top: 52px;
+    display: none;
+}
+.hangman-draw .the-man .body {
+    position: absolute;
+    background-color: #222;
+    width: 2px;
+    height: 110px;
+    top: 102px;
+    left: 130px;
+    display: none;
+}
+.hangman-draw .the-man .hands {
+    display: none;
+}
+.hangman-draw .the-man .hands::before {
+    content: "";
+    width: 50px;
+    height: 2px;
+    position: absolute;
+    background-color: #222;
+    left: 89px;
+    top: 145px;
+    transform: rotate(-50deg);
+}
+.hangman-draw .the-man .hands::after {
+    content: "";
+    width: 50px;
+    height: 2px;
+    position: absolute;
+    background-color: #222;
+    right: -113px;
+    top: 145px;
+    transform: rotate(50deg);
+}
+.hangman-draw .the-man .legs {
+    display: none;
+}
+.hangman-draw .the-man .legs::before {
+    content: "";
+    width: 60px;
+    height: 2px;
+    position: absolute;
+    background-color: #222;
+    left: 82px;
+    top: 231px;
+    transform: rotate(-50deg);
+
+}
+.hangman-draw .the-man .legs::after {
+    content: "";
+    width: 60px;
+    height: 2px;
+    position: absolute;
+    background-color: #222;
+    right: -121px;
+    top: 231px;
+    transform: rotate(50deg);
+}
+.hangman-draw.wrong-1 .the-draw {
+    display: block;
+}
+.hangman-draw.wrong-2 .the-stand {
+    display: block;
+}
+.hangman-draw.wrong-3 .the-hang {
+    display: block;
+}
+.hangman-draw.wrong-4 .the-rope {
+    display: block;
+}
+.hangman-draw.wrong-5 .head {
+    display: block;
+}
+.hangman-draw.wrong-6 .body {
+    display: block;
+}
+.hangman-draw.wrong-7 .hands {
+    display: block;
+}
+.hangman-draw.wrong-8 .legs {
+    display: block;
+}
+.letters {
+    flex: 1;
+    padding: 16px;
+    text-align: center;
+}
+.letters.finished {
+    pointer-events: none;
+}
+.letters .letter-box {
+    width: 55px;
+    height: 55px;
+    display: inline-block;
+    background-color: #009688;
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 55px;
+    text-transform: uppercase;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+.letters .letter-box.clicked {
+    background-color: #222;
+    opacity: .2;
+    pointer-events: none;
+}
+.letters-guess {
+    margin: 10px auto;
+    background-color: #f8f8f8;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 104px;
+}
+.letters-guess span {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    font-weight: bold;
+    background-color: #fdfdfd;
+    text-transform: uppercase;
+    margin-right: 10px;
+    text-align: center;
+    border-bottom: 2px solid #222;
+    transition: .3s;
+}
+.letters-guess span.with-space {
+    background-color: none;
+    border-bottom: none;
+    position: relative;
+}
+.letters-guess span.with-space::before {
+    content: "";
+    width: 20px;
+    height: 4px;
+    background-color: #222;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+.popup {
+    position: fixed;
+    background-color: #009688;
+    padding: 100px 20px;
+    width: 80%;
+    top: 10%;
+    left: 10%;
+    text-align: center;
+    font-size: 40px;
+    border: 1px solid #ccc;
+    color: #fff;
+}
+.replay-btn {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    background-color: #222;
+    color: #ccc;
+    width: 100%;
+    height: 70px;
+    padding: 16px;
+    margin: 16px auto;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        gap: 20px;
+        padding: 10px;
+        width: 100%;
+    }
+    .row {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        height: 746px;
+    }
+    .letters {
+        padding-top: 16px;
+    }
+    .game-info {
+        height: 40px;
+    }
+    .game-area {
+        width: 100%;
+        padding: 10px;
+    }
+}
